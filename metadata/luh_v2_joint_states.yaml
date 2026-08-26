@@ -1,0 +1,96 @@
+source_dataset: Luh & Blank V2 result data
+source_doi: 10.35097/1969
+scientific_role: primary empirically admissible joint capacity-resistance current-state
+  layer
+source_files:
+  cell_eocv2.zip: 95de03af7d73efdeed97fcd13fbdca2eeabe85b2971b08394b665c8639b3e140
+  cell_plsv2.zip: 2a67cd36cf012b635754e207b6b665d16efb7b53c943ef7479f4d4caf6a8432b
+primary_resistance_timescale: 10 ms
+alternative_resistance_timescale: 1 s
+reporting_soc_percent: 50
+reference_temperature_c: 25.0
+temperature_tolerance_c: 0.5
+capacity_rule:
+  cyc_condition: 2
+  cyc_charged: 0
+  same_cell_baseline: earliest eligible capacity check-up
+resistance_rule:
+  is_rt: 1
+  soc_nom: 50
+  temperature_window_c:
+  - 24.5
+  - 25.5
+  accepted_source_resistance_mohm:
+  - 1.0
+  - 1000.0
+  same_cell_same_soc_baseline: earliest eligible pulse block
+  timescales_never_pooled: true
+capacity_context_rule: nearest preceding same-cell capacity check-up
+no_degradation_trajectory: true
+no_extrapolation: true
+output_file: data\processed\luh_v2_joint_states.csv
+output_sha256: 320515f4d7795191a0b68e72594d3a751b3c348f792c297aa201ab11994004ca
+output_rows: 3580
+output_columns:
+- cell_key
+- condition_id
+- condition_signature
+- timestamp_s
+- sd_block_id
+- age_type
+- age_temp
+- age_soc
+- age_chg_rate
+- age_dischg_rate
+- age_profile
+- soc_nom
+- t_avg_degC
+- source_capacity_soh_percent
+- reconstructed_capacity_retention
+- measured_capacity_ah
+- capacity_baseline_ah
+- measured_energy_wh
+- capacity_context_timestamp_s
+- capacity_context_lag_days
+- r_ref_10ms_mOhm
+- r_ref_1s_mOhm
+- baseline_r10_mohm
+- baseline_r1s_mohm
+- r10_rel
+- r1s_rel
+- resistance_10ms_ohm
+- resistance_1s_ohm
+- baseline_resistance_timestamp_s
+- resistance_elapsed_days
+- num_cycles_op
+- num_cycles_checkup
+- total_q_chg_sum_Ah
+- total_q_dischg_sum_Ah
+integrity:
+  rows: 3580
+  unique_cells: 228
+  unique_conditions: 44
+  duplicate_state_rows: 0
+  missing_capacity_retention: 0
+  missing_r10_rel: 0
+  missing_r1s_rel: 0
+  bad_r10_baseline: 0
+  bad_r1s_baseline: 0
+  soc_values:
+  - 50
+  temperature_min_c: 24.5
+  temperature_max_c: 25.5
+  capacity_retention_min: 0.3322832527509141
+  capacity_retention_max: 1.0
+  r10_rel_min: 0.8901398125360003
+  r10_rel_max: 2.082307015614691
+  r1s_rel_min: 0.9163268388460958
+  r1s_rel_max: 2.483036317348158
+notes:
+- cfg.zip is deliberately not used because V2 configuration CSV members are schema-heterogeneous;
+  all required conditioning fields are carried directly by the capacity and pulse-resistance
+  result files.
+- Source-defined SOH percent and reconstructed same-cell capacity retention are retained
+  separately.
+- R10/R10_0 is primary; R1s/R1s_0 is the prespecified alternative.
+- No vehicle-energy, serviceability, carbon, or replacement result is computed here.

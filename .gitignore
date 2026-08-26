@@ -1,0 +1,9 @@
+data/raw/
+data/processed/
+*.parquet
+*.zip
+*.tar
+*.7z
+__pycache__/
+*.pyc
+~$*.docx
