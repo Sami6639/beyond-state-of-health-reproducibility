@@ -1,9 +1,7 @@
-data/raw/
-data/processed/
-*.parquet
-*.zip
-*.tar
-*.7z
 __pycache__/
-*.pyc
-~$*.docx
+.venv/
+results/
+fig/
+input/
+*.zip
+*.xlsx

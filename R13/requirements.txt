@@ -1,9 +1,0 @@
-fastsim==3.0.6
-numpy==2.3.2
-pandas==2.2.3
-scipy==1.17.0
-matplotlib==3.10.8
-openpyxl==3.1.5
-polars==1.31.0
-PyYAML==6.0.2
-msgpack==1.1.0

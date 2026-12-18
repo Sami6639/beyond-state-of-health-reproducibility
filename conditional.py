@@ -1,5 +1,5 @@
-"""Post hoc paired propagation tests. Usage: python R14/conditional.py /path/to/inputs
-Run R13/run.py first with the same input directory. No per-household outputs.
+"""Post hoc paired propagation tests. Usage: python conditional.py /path/to/inputs
+Run analysis/run.py first with the same input directory. No per-household outputs.
 """
 
 import sys, hashlib, zipfile
@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 base = Path(__file__).resolve().parent
-r = base.parent / "R13"
+r = base / "analysis"
 out = base / "results"
 out.mkdir(exist_ok=True)
 survey = Path(sys.argv[1]) / "survey.zip"
@@ -72,7 +72,7 @@ def estimate(sim, ratings, us06=None, use_ratio=True):
 
 
 estimates = {
-    "R13": P[:, :2],
+    "rating_fastsim": P[:, :2],
     "profile": estimate(P, mpge),
     "US06_only": estimate(P, mpge, O[:, 2], False),
     "US06_profile": estimate(P, mpge, O[:, 2]),
@@ -80,7 +80,7 @@ estimates = {
     "phase2": estimate(P[:4], mpge[:4], phases[:, 1]),
 }
 estimates["equal_pool"] = 0.5 * (estimates["profile"] + estimates["US06_profile"])
-np.testing.assert_allclose(estimates["profile"] @ w, estimates["R13"] @ w)
+np.testing.assert_allclose(estimates["profile"] @ w, estimates["rating_fastsim"] @ w)
 np.testing.assert_allclose(estimates["US06_profile"] @ w, estimates["US06_only"] @ w)
 ref = 618.50 * (np.array([103.08, 122.69]) @ w)
 details = []
@@ -114,7 +114,7 @@ for unit, z in [
                 100 * (wt[g].sum() - wt[f].sum()) / wt.sum(),
                 atol=1e-10,
             )
-            if unit == "vehicle_day" and j < 4 and method in ["R13", "US06_profile"]:
+            if unit == "vehicle_day" and j < 4 and method in ["rating_fastsim", "US06_profile"]:
                 masks.append((g.astype(float) - f) * wt)
             details.append(
                 [
@@ -214,9 +214,9 @@ summary = pd.DataFrame(
 )
 summary.to_csv(out / "paired_resampling.csv", index=False)
 print(summary.to_string(index=False))
-# Cross-check the common-pack reconstruction against R13 and expected rounded outputs.
+# Cross-check the common-pack reconstruction against the rating-calibrated FASTSim estimates and expected rounded outputs.
 prev = pd.read_csv(r / "results/exposure.csv").query("method=='rating_fastsim'")
-b = d.query("unit=='vehicle_day' and rule=='R13'").iloc[:4]
+b = d.query("unit=='vehicle_day' and rule=='rating_fastsim'").iloc[:4]
 np.testing.assert_allclose(b.peak_gap_pp, prev.difference_pp, atol=1e-10)
 np.testing.assert_array_equal(b.switches, prev.switches)
 for unit, counts, gaps in [
@@ -226,7 +226,7 @@ for unit, counts, gaps in [
     sub = (
         m[(m.unit == unit) & (m.omission == "none")]
         .set_index("rule")
-        .loc[["R13", "US06_profile"]]
+        .loc[["rating_fastsim", "US06_profile"]]
     )
     np.testing.assert_allclose(sub.peak_abs_pp, gaps, atol=0.000005)
     np.testing.assert_array_equal(sub.switches, counts)
