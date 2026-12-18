@@ -1,4 +1,8 @@
-# Consumption error and household mobility risk
+# Electric Vehicle Battery Ageing and Household Mobility Risk
+
+Replication materials for the article. The [main analysis](../R13/README.md) and the conditional consumption tests below use the same input files. Manuscript revision R15 retains the numerical results from R14.
+
+## Consumption error and household mobility risk
 
 This exploratory extension keeps the original [R13 analysis](../R13/README.md) intact. From the repository root install the packages and obtain the seven files listed there. Run
 
