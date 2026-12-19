@@ -26,11 +26,24 @@ Use 64-bit Python 3.12. Obtain the [seven external inputs](analysis/README.md#ex
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r analysis/requirements.txt
-python analysis/run.py /absolute/path/to/inputs
-python conditional.py /absolute/path/to/inputs
+python reproduce.py /absolute/path/to/inputs
 ```
 
-The first script reconstructs battery states, runs the vehicle simulations and produces the survey estimates and figures. The second script checks the same survey archive and reads the first script’s outputs. It requires no additional external inputs. Keep Python assertions enabled for the numerical checks.
+Keep Python assertions enabled. The entry point runs four stages in order. The first checks the seven input hashes, reconstructs the cell observations, runs FASTSim and calculates travel estimates. The second compares predictions with and without the additional cycle. The last two independently reconstruct survey quantities and check numerical results against the study. All stages use the same inputs. The limits of window A are historical design inputs. The code reapplies them to the measured pairs and evaluates exclusions and wider bands. It does not refit the historical curves.
+
+### Finding an estimate
+
+Paths below are relative to the repository root. Coverage includes equality at the range limit. Risk in percent equals 100 minus coverage in percent. An increase is a difference in percentage points (pp).
+
+| Article location | Output | Interpretation |
+| --- | --- | --- |
+| Sections 3.2 and 4.2 | `results/methods/selection.csv` and `results/findings/capacity_bands.csv` | Compare inclusion in window A with the wider sample. Bands overlap with A. Repeated measurements of a cell are retained. |
+| Sections 4.1 and 4.3 | `results/findings/excess_km.csv` and `paired_change_pp.csv` in that folder | Conditional means use only the indicated days. The change compares fitted and nominal increases on the same 6,943 days, with household clustering within strata. |
+| Table 3 and Table S6 | `results/findings/table_3.csv` and `results/methods/groups.csv` | Table 3 reports risk. The methods file reports coverage and includes the exploratory income and age groups. |
+| Sections 4.5 and 4.6 | `results/methods/holm_by_family.csv` | Filter on nominal, window_A, full for 11,480 primary tests. The holm_p column of `analysis/results/all_pairs.csv` instead covers 28,640 tests. Distinct estimable tests are exploratory. |
+| Section 4.3 and Table S2 | `results/findings/transfer_checks.csv` and the paired files below | Compare like cycles. The four-model, eight-outcome comparison excludes US06 from scoring. The 2012 Leaf is separate. |
+
+The paired estimate in `paired_change_pp.csv` compares two generic range scales. The resampling interval below concerns a different quantity, the change in a mean absolute prediction gap across four cars.
 
 ## Reading the results
 
