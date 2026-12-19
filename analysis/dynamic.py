@@ -22,9 +22,11 @@ sums = []
 states = []
 for room in [True, False]:
     sub = g[
-        (g.is_rt.eq(1) & g.t_avg_degC.between(24.5, 25.5))
-        if room
-        else (g.is_rt.eq(0) & (g.t_avg_degC - g.age_temp).abs().le(5))
+        (
+            (g.is_rt.eq(1) & g.t_avg_degC.between(24.5, 25.5))
+            if room
+            else (g.is_rt.eq(0) & (g.t_avg_degC - g.age_temp).abs().le(5))
+        )
     ]
 
     def profile(field):
@@ -138,3 +140,74 @@ res = pd.DataFrame(
 )
 res.to_csv(out / "dynamic.csv", index=False)
 print(res.round(5).to_string(index=False))
+
+# Additional power balance check using the final (operating temperature) profiles.
+# V is a fixed open-circuit scenario. SOC paths remain those used by the interpolation test.
+assert not room and len(a) == 3300
+
+
+def coupled_losses(z, q, trace, v0, base_r, cycle_km):
+    values = []
+    drop = 1 - trace.soc.to_numpy()
+    power = trace.pwr_out_electrical_watts.to_numpy()
+    for i in range(0, len(z), 100):
+        block = z[i : i + 100]
+        u = np.clip((0.50 - drop[None, :] / q[i : i + 100, None] - 0.10) / 0.20, 0, 4)
+        j = np.minimum(3, u.astype(int))
+        profile = (1 - (u - j)) * np.take_along_axis(block, j, axis=1) + (
+            u - j
+        ) * np.take_along_axis(block, j + 1, axis=1)
+        r_eff = base_r * (0.25 + 0.75 * profile)
+        disc = v0**2 - 4 * r_eff * power
+        assert disc.min() > 0
+        current = 2 * power / (v0 + np.sqrt(disc))
+        assert np.max(np.abs(v0 * current - r_eff * current**2 - power)) < 1e-6
+        values.extend((current**2 * r_eff).sum(axis=1) / (3600 * cycle_km))
+    return np.array(values)
+
+
+extra = np.zeros(len(a))
+for j, mix in enumerate([0.55, 0.45]):
+    trace = pd.read_csv(out / (t.cycle[j] + ".csv"))
+    voltage = 394.2
+    base_r = (
+        t.loss[j]
+        * 3600
+        * t.km[j]
+        / np.sum((trace.pwr_out_electrical_watts.to_numpy() / voltage) ** 2)
+    )
+    old = coupled_losses(pa, a.q.to_numpy(), trace, voltage, base_r, t.km[j])
+    new = coupled_losses(pf, np.ones(len(a)), trace, voltage, base_r, t.km[j])
+    extra += K * mix * (old - new)
+linear = (
+    pd.read_csv(out / "dynamic_states.csv")
+    .query("room == False and start == 0.5")
+    .set_index("state")
+    .loc[a.row_id]
+)
+checks = []
+for kind, incr in [("zero_floor", extra.clip(min=0)), ("signed", extra)]:
+    new_range = nom * a.q.to_numpy() / (1 + incr / e0)
+    for name, mask in [
+        ("A", a.original.to_numpy()),
+        ("all", np.ones(len(a), dtype=bool)),
+    ]:
+        observed = new_range[mask]
+        standard = linear.dynamic_range.to_numpy()[mask]
+        simple = a.range_km.to_numpy()[mask]
+        checks.append(
+            [
+                kind,
+                name,
+                len(observed),
+                np.max(abs(observed - standard)),
+                np.max(abs(observed - simple)),
+                np.sum(abs(loss(observed) - loss(simple)) > 1e-9),
+                np.max(loss(observed)),
+                np.sum(extra[mask] < -1e-10),
+            ]
+        )
+pd.DataFrame(
+    checks,
+    columns="rule window states max_km_vs_linear max_km_vs_eq1 changed_vs_eq1 peak_pp negative_before_floor".split(),
+).to_csv(out / "power_balance.csv", index=False)

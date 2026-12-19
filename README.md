@@ -29,7 +29,26 @@ python -m pip install -r analysis/requirements.txt
 python reproduce.py /absolute/path/to/inputs
 ```
 
-Keep Python assertions enabled. The entry point runs four stages in order. The first checks the seven input hashes, reconstructs the cell observations, runs FASTSim and calculates travel estimates. The second compares predictions with and without the additional cycle. The last two independently reconstruct survey quantities and check numerical results against the study. All stages use the same inputs. The limits of window A are historical design inputs. The code reapplies them to the measured pairs and evaluates exclusions and wider bands. It does not refit the historical curves.
+Keep Python assertions enabled. The entry point checks the external files, reconstructs the cell pairs, runs FASTSim, estimates survey contrasts, compares vehicle predictions, applies the travel screens, verifies the tables and generates the figures. The bounds of window A are fixed historical inputs. The code also evaluates all 3,580 states and capacity bands without any resistance restriction.
+
+### Checking the travel records
+
+Run the command above from the repository root. The following outputs are under `analysis/results/`. No respondent identifiers are written by the screening script.
+
+| File | What to check |
+| --- | --- |
+| samples.csv | Unweighted counts, weighted increases and within-day fitted minus nominal differences. The reference uses 6,943 vehicle-days. The combined screen retains 6,841. |
+| primary.csv and screen_groups.csv | Largest absolute contrast with its sign across the 1,435 states, and all eight pointwise estimates at the shortest nominal range. Figure 3 uses the latter. |
+| screen_families.csv | Holm results within each family. Separate rows are sensitivity analyses, with no joint adjustment across screens. |
+| screen_influence.csv and screen_bootstrap.csv | Leave-one-household-out estimates, household maxima and paired percentile intervals over 5,000 draws within strata. |
+| domains.csv | Removal of the resistance restriction and alternative capacity boundaries on both scales. |
+| distance.csv and cycles.csv | Rounding daily totals and changing the duty-cycle weights while retaining the original nominal multiplier. |
+| power_balance.csv | Additional fixed open-circuit voltage calculation with current determined by terminal power and effective resistance. |
+| screen_transfer.csv | Propagation of vehicle-level predictions to the screened travel sample. The separate DOE vehicle is excluded from the four-car mean. |
+
+The [survey codebook](https://nhts.ornl.gov/media/2022/doc/codebook.pdf) identifies local times. The survey day starts at 04:00. A positive time intersection between two different drivers of the same household vehicle flags that day. An exact match additionally requires identical starts, ends, positive mileage and purpose codes at both ends. A reporting conflict cannot establish the true mileage. The reference keeps the original reports. The combined sensitivity excludes all flagged days and days with a missing or non-positive trip duration or implied trip speed above 200 km/h. Each screen recalculates its denominator. The business-use flag applies to the vehicle and does not identify the purpose of a particular journey.
+
+At the nominal limits, 17 additional days cross in the reference sample and 14 in the combined screen. At the fitted limits, 13 cross in each. The paired difference changes sign and its interval includes zero in both samples. The identity of the group with the largest contrast depends on the screen. No primary contrast survives Holm adjustment in any of the eight sample definitions.
 
 ### Finding an estimate
 

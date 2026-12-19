@@ -24,7 +24,6 @@ run("external")
 run("road", raw)
 # robust imports dynamic, which runs the survey reconstruction in travel first.
 run("robust", raw / "survey.zip", raw)
-run("figures", raw / "survey.zip")
 
 
 def check(name, field, values):

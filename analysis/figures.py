@@ -194,28 +194,49 @@ names = [
     "no_children_non_retired",
     "retired_no_children",
 ]
-f, ax = plt.subplots(figsize=(7.22, 3.2), layout="constrained")
-yy = np.array([8, 7, 5.6, 4.6, 3.6, 2.2, 1.2, 0.2])
-ax.axvline(0, ls="--", lw=1.5, color=ink)
-for ix, name in enumerate(names):
-    v = df.loc[name]
-    col = [teal, ink, gold][0 if ix < 2 else 1 if ix < 5 else 2]
+audit = pd.read_csv("results/screen_groups.csv").replace(
+    {
+        "deficit": "vehicle_deficit",
+        "surplus": "vehicle_surplus",
+        "parity": "vehicle_driver_parity",
+        "with_children": "household_with_children",
+    }
+)
+f, ax = plt.subplots(figsize=(7.38, 4.1), layout="constrained")
+yy = np.array([8, 7, 5.65, 4.65, 3.65, 2.30, 1.30, 0.30])
+ax.axvline(0, ls="--", lw=1.2, color=ink)
+for key, marker, color, offset, lab in [
+    ("reference", "o", teal, 0.16, "Reference (6,943 days)"),
+    ("overlap_plus_duration_speed", "D", gold, -0.16, "Screened (6,841 days)"),
+]:
+    a = audit.loc[audit["sample"] == key].set_index("group").loc[names]
+    if key == "reference":
+        np.testing.assert_allclose(a.contrast_pp, df.loc[names].contrast_pp, atol=1e-9)
     ax.errorbar(
-        v.contrast_pp,
-        yy[ix],
-        xerr=1.96 * v.se_pp,
-        marker="o",
-        ms=5,
-        capsize=3.4,
-        lw=1.5,
-        color=col,
+        a.contrast_pp,
+        yy + offset,
+        xerr=1.96 * a.se_pp,
+        fmt=marker,
+        ms=4.8,
+        capsize=2.5,
+        lw=1.35,
+        color=color,
+        label=lab,
     )
 ax.set(
     yticks=yy,
     yticklabels=labels,
-    xlabel="Group loss minus overall loss (percentage points)",
-    xlim=(-0.52, 0.64),
-    ylim=(-0.4, 8.6),
+    xlabel="Group increase minus population increase (percentage points)",
+    xlim=(-0.55, 0.77),
+    ylim=(-0.32, 8.67),
+)
+ax.legend(
+    loc="lower center",
+    bbox_to_anchor=(0.45, 1),
+    ncol=2,
+    frameon=False,
+    fontsize=9,
+    handlelength=1.5,
 )
 ax.grid(axis="x", color=grid)
 save(3)

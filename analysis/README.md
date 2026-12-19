@@ -10,7 +10,7 @@ Use a 64-bit Python 3.12 environment and the `analysis` directory as your workin
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python run.py /absolute/path/to/input
+python ../reproduce.py /absolute/path/to/input
 ```
 
 The analysis runs offline once the packages and seven input files are present. Store inputs outside the repository. The scripts verify byte-level SHA-256 fingerprints. Use the specified vintages if a data provider replaces a file. Analysis results and figures are overwritten locally on each run. Do not commit source archives, survey microdata or local output files.
@@ -31,7 +31,7 @@ The file data/aaa.csv transcribes the 75 °F observations in [AAA Electric Vehic
 - cells.py and extract.py rebuild 3,580 pairs in 228 cells, including 1,435 primary pairs. vehicle.py writes simulation.csv and states.csv. The engineering mix is 55% city and 45% highway. US06 has zero range weight.
 - external.py reports signed and absolute errors. road.py uses seven unique EPA weight and road-load combinations on three cycles. The three Leaf combinations receive equal weight. It projects target force onto constant and squared-speed terms with distance weights, then checks integrated road work. The Bolt ratio uses one external reference per cycle. No target-car consumption enters this comparison. The conditional calculation predicts each held-out cycle using the other two measured ratios for that same car. This tests a different information set. Results are descriptive across four cars. The tests cannot validate aged packs.
 - travel.py estimates coverage for 6,943 active vehicle-days, including paired household uncertainty, 5,000 resamples, duration screens, the 28,640 comparisons and alternative Holm families. No household identifiers are written to these results. dynamic.py applies simulated power traces to complete pulse profiles. robust.py runs the component and delivered-energy sensitivities, fixed ranges and model-specific stress scenarios. In the latter, a common energy budget isolates changes to the scale. The implied ranges are not predictions for the actual vehicles.
-- figures.py creates three figures as PNG and PDF. run.py checks key numerical results, including the nominal count of 17 additional vehicle-days, the time-resolved classification counts and the four-model errors. See results/sensitivity.csv, two_scales.csv, road.csv, conditional_metrics.csv, range_stress.csv, dynamic.csv, energy.csv and holm.csv. Text layout can vary with installed fonts.
+- The root entry point runs sensitivity.py after the conditional analysis. It then runs figures.py to create three figures as PNG and PDF files. Running run.py alone builds only the core calculations. run.py checks key numerical results, including the nominal count of 17 additional vehicle-days, the time-resolved classification counts and the four-model errors. See results/sensitivity.csv, two_scales.csv, road.csv, conditional_metrics.csv, range_stress.csv, dynamic.csv, energy.csv and holm.csv. Text layout can vary with installed fonts.
 
 The scripts reproduce the numerical analyses described above. The original fit used to define the historical selection bounds is not re-estimated. Those bounds and the published vehicle and pack specifications are explicit inputs. The external model checks are post hoc sensitivity tests.
 
