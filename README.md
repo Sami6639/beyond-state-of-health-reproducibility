@@ -8,6 +8,16 @@ A vehicle-day contributes to the increase in risk when its distance exceeds the 
 
 ### How the estimates differ
 
+All 3,580 measured pairs from 228 cells enter the analysis by capacity band. The 1,435 observations in window A provide a fixed comparison with the original analysis. The four bands are disjoint. Window A overlaps the highest band and must not be added to the other rows. Its bounds have no established physical significance. The original group tests for A and the expanded tests for all pairs use separate Holm adjustments.
+
+At the shortest nominal range in A, 17 of 6,943 active vehicle-days newly exceed range. Five pickup days account for 39.62% of their weighted total. Excluding pickups gives 12 crossings in 6,022 days (0.155 percentage points). These are observed itineraries across powertrains evaluated for a common vehicle. Only 120 days involve battery electric vehicles. Zero observed new crossings in that subset cannot establish zero population risk.
+
+Frequency and additional distance measure different effects. Days already above fresh range account for 85.56% of the weighted increase in distance beyond range, rising to 88.74% after the combined screen. The calculation does not observe charging, cancelled travel or household expenditure.
+
+## Consumption and range
+
+The nominal 300 miles is a comparison imposed on a generic vehicle. The measured city and highway intensities come from a 2020 Model 3 Long Range AWD and a 2020 Bolt EV. The 2022 Model 3 RWD contributes engineering parameters. Both measured means are divided by the **same generic simulated terminal mean**. US06 is withheld from this calculation. See [calibration and scenario definitions](analysis/README.md#calibration-and-scenario-definitions).
+
 The **rating-calibrated FASTSim model** uses public fuel economy ratings and measured Chevrolet Bolt consumption to set average energy use for a mix of 55% city and 45% highway driving. FASTSim determines the relative consumption on each cycle. This calculation requires no consumption measurement from the target vehicle.
 
 The **US06-conditioned model** uses a measurement from the same vehicle on the US06 driving cycle. It rescales average energy use by the ratio of measured to simulated US06 consumption and allocates that average between city and highway driving using inverse miles per gallon equivalent (MPGe) ratings. The common calibration factor cancels in the ratio adjustment. City and highway measurements are withheld from the calculation and used for evaluation. US06 carries no weight in the range calculation.
@@ -37,6 +47,9 @@ Run the command above from the repository root. The following outputs are under 
 
 | File | What to check |
 | --- | --- |
+| calibration_inputs.csv | Measurement and parameter vehicles, shared terminal denominator, fitted multipliers and withheld US06 values. |
+| shortfall.csv | Fresh and aged limits, vehicle classes, energy fractions and decomposition of added distance. Select band=window and domain=all for the reference comparison. |
+| shortfall_bootstrap.csv | Household bootstrap intervals for the components and the share due to existing shortfalls in window A. |
 | samples.csv | Unweighted counts, weighted increases and within-day fitted minus nominal differences. The reference uses 6,943 vehicle-days. The combined screen retains 6,841. |
 | primary.csv and screen_groups.csv | Largest absolute contrast with its sign across the 1,435 states, and all eight pointwise estimates at the shortest nominal range. Figure 3 uses the latter. |
 | screen_families.csv | Holm results within each family. Separate rows are sensitivity analyses, with no joint adjustment across screens. |
@@ -48,7 +61,7 @@ Run the command above from the repository root. The following outputs are under 
 
 The [survey codebook](https://nhts.ornl.gov/media/2022/doc/codebook.pdf) identifies local times. The survey day starts at 04:00. A positive time intersection between two different drivers of the same household vehicle flags that day. An exact match additionally requires identical starts, ends, positive mileage and purpose codes at both ends. A reporting conflict cannot establish the true mileage. The reference keeps the original reports. The combined sensitivity excludes all flagged days and days with a missing or non-positive trip duration or implied trip speed above 200 km/h. Each screen recalculates its denominator. The business-use flag applies to the vehicle and does not identify the purpose of a particular journey.
 
-At the nominal limits, 17 additional days cross in the reference sample and 14 in the combined screen. At the fitted limits, 13 cross in each. The paired difference changes sign and its interval includes zero in both samples. The identity of the group with the largest contrast depends on the screen. No primary contrast survives Holm adjustment in any of the eight sample definitions.
+At the nominal limits in A, 17 additional days cross in the reference sample and 14 in the combined screen. At the fitted limits, 13 cross in each. The paired difference changes sign and its interval includes zero in both samples. The identity of the group with the largest contrast depends on the screen. No primary contrast survives Holm adjustment in any of the eight sample definitions.
 
 ### Finding an estimate
 
@@ -59,7 +72,7 @@ Paths below are relative to the repository root. Coverage includes equality at t
 | Sections 3.2 and 4.2 | `results/methods/selection.csv` and `results/findings/capacity_bands.csv` | Compare inclusion in window A with the wider sample. Bands overlap with A. Repeated measurements of a cell are retained. |
 | Sections 4.1 and 4.3 | `results/findings/excess_km.csv` and `paired_change_pp.csv` in that folder | Conditional means use only the indicated days. The change compares fitted and nominal increases on the same 6,943 days, with household clustering within strata. |
 | Table 3 and Table S6 | `results/findings/table_3.csv` and `results/methods/groups.csv` | Table 3 reports risk. The methods file reports coverage and includes the exploratory income and age groups. |
-| Sections 4.5 and 4.6 | `results/methods/holm_by_family.csv` | Filter on nominal, window_A, full for 11,480 primary tests. The holm_p column of `analysis/results/all_pairs.csv` instead covers 28,640 tests. Distinct estimable tests are exploratory. |
+| Sections 4.5 and 4.6 | `results/methods/holm_by_family.csv` | Filter on nominal, window_A, full for 11,480 original tests. The holm_p column of `analysis/results/all_pairs.csv` instead covers 28,640 tests. Distinct estimable tests are exploratory. |
 | Section 4.3 and Table S2 | `results/findings/transfer_checks.csv` and the paired files below | Compare like cycles. The four-model, eight-outcome comparison excludes US06 from scoring. The 2012 Leaf is separate. |
 
 The paired estimate in `paired_change_pp.csv` compares two generic range scales. The resampling interval below concerns a different quantity, the change in a mean absolute prediction gap across four cars.
@@ -71,7 +84,7 @@ The main results are written to `analysis/results/` and the figures to `analysis
 | Output | Contents |
 | --- | --- |
 | `paired_detail.csv` | Consumption errors, ranges and risk estimates for 6,943 active vehicle-days and, separately, the longest active vehicle distance in each of 5,436 households. |
-| `paired_summary.csv` | Mean absolute gaps at the shortest primary range and across 1,435 equally weighted battery states. Each car receives equal weight. The table also reports results when each car is omitted and for the separate 2012 Leaf test. |
+| `paired_summary.csv` | Mean absolute gaps at the shortest range in window A and across 1,435 equally weighted battery states. Each car receives equal weight. The table also reports results when each car is omitted and for the separate 2012 Leaf test. |
 | `paired_resampling.csv` | Percentiles from 5,000 paired draws of households with replacement within survey strata. All vehicle-days of each sampled household remain together. |
 
 For each draw, the paired change equals the four-vehicle mean absolute gap under US06 conditioning minus the corresponding gap under the rating-calibrated model. The interval reflects travel-sample variation only. Vehicles, battery states, model selection and consumption inputs remain fixed. The battery states form a sensitivity grid. Counts of classification changes can include the same vehicle-day under several vehicle scenarios.

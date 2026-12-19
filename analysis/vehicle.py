@@ -80,8 +80,20 @@ def main(raw):
     t = pd.DataFrame(rows, columns=["cycle", "km", "chemical", "terminal", "loss"])
     raw0, terminal, loss = np.array([0.55, 0.45]) @ t.iloc[:2, 2:].to_numpy()
     assert np.isclose(raw0, 93.24077636, atol=1e-6, rtol=0)
-    # Khan & Sutharssan, Table 2, city and highway terminal consumption.
-    fit = (np.array([[109, 114.4], [101.9, 125.2]]) @ [0.55, 0.45]) / terminal
+    # Khan & Sutharssan, Table 2. The measured 2020 AWD is distinct from
+    # the 2022 RWD parameter donor. Both fits use ONE generic denominator.
+    observed = np.array([[109.0, 114.4, 150.6], [101.9, 125.2, 167.8]])
+    mix = observed[:, :2] @ [0.55, 0.45]
+    fit = mix / terminal
+    pd.DataFrame({
+        "measurement": ["2020 Model 3 Long Range AWD", "2020 Bolt EV"],
+        "parameter_donor": ["2022 Model 3 RWD", "2020 Bolt EV"],
+        "observed_mixed_Wh_km": mix,
+        "shared_simulated_terminal_Wh_km": terminal,
+        "factor": fit,
+        "withheld_US06_Wh_km": observed[:, 2],
+        "pooled_US06_Wh_km": t.terminal.iloc[2] * fit.mean(),
+    }).to_csv(out / "calibration_inputs.csv", index=False)
     k = 77.413145 * 0.90 * 1000 / 482.8032 / raw0
     t["raw"] = t.terminal
     t["nominal"] = t.raw * k

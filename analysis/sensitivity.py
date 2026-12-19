@@ -461,3 +461,7 @@ def transfer(path):
 
 if len(sys.argv) > 2:
     transfer(sys.argv[2])
+
+from shortfall import run as compare_shortfalls
+
+compare_shortfalls(out, x, both, states)
