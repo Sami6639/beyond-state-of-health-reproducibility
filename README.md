@@ -30,11 +30,19 @@ The **US06-conditioned model** uses a measurement from the same vehicle on the U
 
 ### What the comparison shows
 
-Across four vehicles and eight city and highway observations, mean absolute consumption error fell from 5.99 to 3.24 Wh/km when the US06 measurement and rating profile were used together. At the shortest range in window A, the mean absolute gap in the estimated risk increase fell from 0.02768 to 0.01318 percentage points. Much of the reduction came from the Tesla Model S. In a separate test on a 2012 Nissan Leaf, mean absolute consumption error rose from 6.14 to 7.26 Wh/km.
+Across four vehicles and eight city and highway observations, mean absolute consumption error fell from 5.99 to 3.24 Wh/km when the US06 measurement and rating profile were used together. With the same pack energy for all four cars at the shortest range in window A, the mean absolute gap in the estimated risk increase fell from 0.02768 to 0.01318 percentage points. Much of the reduction came from the Tesla Model S. In a separate test on a 2012 Nissan Leaf, mean absolute consumption error rose from 6.14 to 7.26 Wh/km.
 
 The central 95% interval for the paired change in the risk gap was −0.04726 to +0.00541 percentage points. It includes zero. The models were compared after inspecting earlier errors. The findings are exploratory and describe transfer across driving cycles for vehicles with a US06 measurement. Accuracy for an unmeasured vehicle remains uncertain.
 
 The peak also depends on which states enter the comparison. Removing the observation at 33.23% retention reduces the nominal peak increase from 4.006 to 1.475 percentage points. The common fit gives a four-car mean absolute peak gap of 0.3448 points across all states and 0.0998 without that observation. The driving survey contains no observed charging outcomes against which to validate either estimate.
+
+### How much depends on the battery and travel assumptions?
+
+When each car has its own measured DC discharge budget, the mean absolute peak gap in A changes from 0.1248 to 0.1307 percentage points with the US06 measurement. Across all states it falls from 0.4861 to 0.4261. The ordering of the two rules depends on both the pack and the states compared.
+
+At fixed capacity, allocating half or all of the fresh storage loss to changing resistance affects 196 or 379 of 3,580 states. The reference count is 294. At the fitted starting range, 42 of the 155 affected states also occur in the nominal set. The denominator counts laboratory observations.
+
+Previously uncovered days account for 74.70% of the added excess distance at the shortest range in the 70% to below 80% band. Their share falls to 42.16% at the overall minimum and rises to 57.13% when the most depleted cell is omitted. Expenditure is unobserved. See the [methods and output files](analysis/README.md#discharge-energy-and-classification-sensitivity).
 
 ## Reproducing the analysis
 

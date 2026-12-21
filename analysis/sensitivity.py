@@ -470,3 +470,6 @@ if len(sys.argv) > 2:
     from bands import run as compare_bands
 
     compare_bands(out, x, both, states, sys.argv[2])
+    from pack_sensitivity import run as check_pack_and_distance
+
+    check_pack_and_distance(out, x, both, states, sys.argv[2])
