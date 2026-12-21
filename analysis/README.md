@@ -71,6 +71,21 @@ The four disjoint bands use retention cut-offs of 70%, 80% and 82.54%, with ties
 - `band_travel.csv` reports peak increases at the minimum joint range within each set. At that range, a vehicle-day above twice the range exceeds the energy available from the starting charge and one full recharge. Distances alone cannot establish how many stops a driver made.
 - `band_vehicle.csv` compares the common fit, the rating-based model and the rule using measured US06 consumption with each car's measured city and highway mix. For a fixed pack, each car's starting range scales by the same set of aged-to-fresh ratios. Average absolute peak gaps give each car equal weight. Mean state errors give each car and state equal weight. Switches count vehicle-day disagreements summed across cars. A day can recur across models. The four-car comparison excludes the separate DOE Leaf. The conditional comparison uses information from the target vehicle and was developed after inspection of the errors.
 
+## Reconstructing Table 2
+
+Use the 6,943 active vehicle-days in the reference sample. Read the nominal medians and pointwise peak intervals from `results/findings/capacity_bands.csv`. In `analysis/results/band_travel.csv`, select `sample=reference` and `fresh_km=482.8032`. Each row uses the shortest joint range within that set. The prior share is `prior_added_km_share_pct`. The numerator sums the survey-weighted increase in distance beyond range for days already above 482.8032 km. The denominator sums that increase for all active days. The fresh row has no added distance and its share is undefined. Counts are unweighted. Each state has equal weight in the median. The comparison window overlaps the highest band.
+
+| Travel file band | Capacity file band | Minimum km | New days | Prior share (%) |
+| --- | --- | ---: | ---: | ---: |
+| `all` | `all` | 159.65 | 286 | 42.16 |
+| `82.54-100` | `82.54_to_100` | 398.33 | 17 | 85.55 |
+| `80-82.54` | `80_to_below_82.54` | 385.99 | 21 | 83.86 |
+| `70-80` | `70_to_below_80` | 337.49 | 46 | 74.70 |
+| `below70` | `below_70` | 159.65 | 286 | 42.16 |
+| `A` | `A` | 398.43 | 17 | 85.56 |
+
+For fitted peaks select `fresh_km=618.50` and check the peak interval against `analysis/results/shortfall.csv` with `domain=all`, `sample=reference` and `scenario=fit`. This last file calls A `window`. The prior share in Table 2 always uses the nominal starting range. The pointwise household intervals for the selected shares appear in `analysis/results/pack_intervals.csv`. Section S6 of the supplement gives the weighting procedure. The shares concern distance. Charging stops, expenditures and resale losses are unobserved.
+
 ## Discharge energy and classification sensitivity
 
 `sensitivity.py` calls `pack_sensitivity.py`. It uses the same survey days, weights and joint range ratios. The input `data/aaa_discharge.csv` transcribes total DC discharge at 75 °F from Appendix 11 of the [AAA report](https://www.aaa.com/AAA/common/AAR/files/AAA-Electric-Vehicle-Range-Testing-Report.pdf), figures 69, 75, 78 and 81. Match each model to its figure. Keep the Bolt as a reference only. These four values are separate from grid recharge energy and from adjusted range ratings.

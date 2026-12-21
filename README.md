@@ -100,6 +100,7 @@ Paths below are relative to the repository root. Coverage includes equality at t
 | --- | --- | --- |
 | Sections 3.2 and 4.2 | `results/methods/selection.csv` and `results/findings/capacity_bands.csv` | Compare inclusion in window A with the wider sample. Bands overlap with A. Repeated measurements of a cell are retained. |
 | Sections 4.1 and 4.3 | `results/findings/excess_km.csv` and `paired_change_pp.csv` in that folder | Conditional means use only the indicated days. The change compares fitted and nominal increases on the same 6,943 days, with household clustering within strata. |
+| Table 2 | `analysis/results/band_travel.csv` and `results/findings/capacity_bands.csv` | [Match capacity bands, risk and the share of added distance on days already beyond range](analysis/README.md#reconstructing-table-2). |
 | Table 3 and Table S6 | `results/findings/table_3.csv` and `results/methods/groups.csv` | Table 3 reports risk. The methods file reports coverage and includes the exploratory income and age groups. |
 | Sections 4.5 and 4.6 | `results/methods/holm_by_family.csv` | Filter on nominal, window_A, full for 11,480 original tests. The holm_p column of `analysis/results/all_pairs.csv` instead covers 28,640 tests. Distinct estimable tests are exploratory. |
 | Section 4.3 and Table S2 | `results/findings/transfer_checks.csv` and the paired files below | Compare like cycles. The four-model, eight-outcome comparison excludes US06 from scoring. The 2012 Leaf is separate. |
