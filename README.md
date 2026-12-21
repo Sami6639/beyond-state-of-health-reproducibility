@@ -12,7 +12,13 @@ All 3,580 measured pairs from 228 cells enter the analysis by capacity band. The
 
 At the shortest nominal range in A, 17 of 6,943 active vehicle-days newly exceed range. Five pickup days account for 39.62% of their weighted total. Excluding pickups gives 12 crossings in 6,022 days (0.155 percentage points). These are observed itineraries across powertrains evaluated for a common vehicle. Only 120 days involve battery electric vehicles. Zero observed new crossings in that subset cannot establish zero population risk.
 
-Frequency and additional distance measure different effects. Days already above fresh range account for 85.56% of the weighted increase in distance beyond range, rising to 88.74% after the combined screen. The calculation does not observe charging, cancelled travel or household expenditure.
+Frequency and additional distance measure different effects. At the nominal minimum in window A, days already above fresh range account for 85.56% of the weighted increase in distance beyond range, rising to 88.74% after the combined screen. The calculation does not observe charging, cancelled travel or household expenditure.
+
+### What resistance changes
+
+At a fresh range of 482.8032 km, resistance changes single-charge coverage for at least one day in 23 of 1,435 states in A and 294 of 3,580 states overall. The latter involve 97 distinct vehicle-days. At 70% to below 80% retention, 156 of 658 states change coverage but the difference between the two peak increases is only 0.0160 percentage points. These counts describe the measured states. They do not estimate how often batteries reach each state in use.
+
+Across starting ranges of 200–400 miles, the maximum within-state difference is 0.0453 percentage points in A and 0.2241 overall. This sweep varies the starting range. For a fixed starting range, subtracting two peaks can give a different result from maximising the paired difference. See [capacity bands and sensitivity checks](analysis/README.md#capacity-bands-and-sensitivity-checks).
 
 ## Consumption and range
 
@@ -24,9 +30,11 @@ The **US06-conditioned model** uses a measurement from the same vehicle on the U
 
 ### What the comparison shows
 
-Across four vehicles and eight city and highway observations, mean absolute consumption error fell from 5.99 to 3.24 Wh/km when the US06 measurement and rating profile were used together. At the shortest range in the primary set, the mean absolute gap in the estimated risk increase fell from 0.02768 to 0.01318 percentage points. Much of the reduction came from the Tesla Model S. In a separate test on a 2012 Nissan Leaf, mean absolute consumption error rose from 6.14 to 7.26 Wh/km.
+Across four vehicles and eight city and highway observations, mean absolute consumption error fell from 5.99 to 3.24 Wh/km when the US06 measurement and rating profile were used together. At the shortest range in window A, the mean absolute gap in the estimated risk increase fell from 0.02768 to 0.01318 percentage points. Much of the reduction came from the Tesla Model S. In a separate test on a 2012 Nissan Leaf, mean absolute consumption error rose from 6.14 to 7.26 Wh/km.
 
 The central 95% interval for the paired change in the risk gap was −0.04726 to +0.00541 percentage points. It includes zero. The models were compared after inspecting earlier errors. The findings are exploratory and describe transfer across driving cycles for vehicles with a US06 measurement. Accuracy for an unmeasured vehicle remains uncertain.
+
+The peak also depends on which states enter the comparison. Removing the observation at 33.23% retention reduces the nominal peak increase from 4.006 to 1.475 percentage points. The common fit gives a four-car mean absolute peak gap of 0.3448 points across all states and 0.0998 without that observation. The driving survey contains no observed charging outcomes against which to validate either estimate.
 
 ## Reproducing the analysis
 
@@ -47,6 +55,10 @@ Run the command above from the repository root. The following outputs are under 
 
 | File | What to check |
 | --- | --- |
+| band_resistance.csv | States changing coverage, distinct days, within-state differences and differences between peaks at fixed initial ranges. |
+| band_sweep.csv | Maximum paired difference over all starting ranges from 200 to 400 miles in each set of battery states. |
+| band_travel.csv | Extreme-state exclusions, prior shortfalls and days over twice the aged range. |
+| band_vehicle.csv | Absolute gaps against measurement-based scenarios for four models and after excluding the Model S. |
 | calibration_inputs.csv | Measurement and parameter vehicles, shared terminal denominator, fitted multipliers and withheld US06 values. |
 | shortfall.csv | Fresh and aged limits, vehicle classes, energy fractions and decomposition of added distance. Select band=window and domain=all for the reference comparison. |
 | shortfall_bootstrap.csv | Household bootstrap intervals for the components and the share due to existing shortfalls in window A. |

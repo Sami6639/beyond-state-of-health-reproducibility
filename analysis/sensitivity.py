@@ -465,3 +465,8 @@ if len(sys.argv) > 2:
 from shortfall import run as compare_shortfalls
 
 compare_shortfalls(out, x, both, states)
+
+if len(sys.argv) > 2:
+    from bands import run as compare_bands
+
+    compare_bands(out, x, both, states, sys.argv[2])
