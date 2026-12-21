@@ -42,7 +42,16 @@ When each car has its own measured DC discharge budget, the mean absolute peak g
 
 At fixed capacity, allocating half or all of the fresh storage loss to changing resistance affects 196 or 379 of 3,580 states. The reference count is 294. At the fitted starting range, 42 of the 155 affected states also occur in the nominal set. The denominator counts laboratory observations.
 
-Previously uncovered days account for 74.70% of the added excess distance at the shortest range in the 70% to below 80% band. Their share falls to 42.16% at the overall minimum and rises to 57.13% when the most depleted cell is omitted. Expenditure is unobserved. See the [methods and output files](analysis/README.md#discharge-energy-and-classification-sensitivity).
+Previously uncovered days account for 74.70% of the added excess distance at the shortest range in the 70% to below 80% band. Their share falls to 42.16% at the minimum among matched pairs and rises to 57.13% when the cell setting that minimum is omitted. Expenditure is unobserved. See the [methods and output files](analysis/README.md#discharge-energy-and-classification-sensitivity).
+
+### Which discharges have resistance measurements?
+
+Of 3,999 eligible check-ups, 3,571 supply 3,580 pairs. Below 50% capacity retention only three of 16 check-ups have a match. For the others the final pulse precedes the discharge. After omission of the cell setting the shortest joint range, including unmatched discharges raises the capacity-only peak from 1.460 to 3.710 percentage points and the discharge-energy peak from 2.144 to 5.541. At 70% to below 80% the corresponding estimates remain 0.638 and 0.665 with either sample. These comparisons do not assign resistance to unmatched discharges.
+
+### Do the same travel days cross the limit?
+
+With the Model S discharge budget in window A, measured consumption and the common fit each identify 16 new days. Only one day is shared. The risk gap is 0.0161 percentage points, while the classifications differ on 0.4306% of weighted days. Moving from panel D to E changes four-car mean disagreement by +0.0078 percentage points (paired 95% interval −0.0530 to 0.0709). Neither scenario observes charging behaviour. See [selection, agreement and paired uncertainty](analysis/README.md#discharge-selection-and-agreement-on-travel-days).
+
 
 ## Reproducing the analysis
 

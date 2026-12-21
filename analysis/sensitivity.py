@@ -473,3 +473,7 @@ if len(sys.argv) > 2:
     from pack_sensitivity import run as check_pack_and_distance
 
     check_pack_and_distance(out, x, both, states, sys.argv[2])
+
+    from matching import run as check_matching
+
+    check_matching(out, x, both, states)
